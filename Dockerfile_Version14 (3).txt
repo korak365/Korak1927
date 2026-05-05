@@ -1,0 +1,14 @@
+FROM apify/actor-node:22
+
+RUN npm ls crawlee apify puppeteer playwright || true
+
+COPY --chown=myuser:myuser package*.json ./
+
+RUN npm --quiet set progress=false \
+    && npm install --omit=dev --omit=optional \
+    && echo "Installed NPM packages:" \
+    && (npm list --omit=dev --all || true)
+
+COPY --chown=myuser:myuser . ./
+
+CMD npm start --silent

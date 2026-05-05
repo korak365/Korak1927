@@ -1,0 +1,57 @@
+{
+  "actorSpecification": 1,
+  "fields": {},
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": ["scanUrl", "jurisdiction", "distressedFound", "scanDate"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "scanUrl": { "label": "Scan URL", "format": "link" },
+          "jurisdiction": { "label": "Jurisdiction", "format": "text" },
+          "distressedFound": { "label": "Matches Found", "format": "number" },
+          "scanDate": { "label": "Scan Date", "format": "date" }
+        }
+      }
+    },
+    "distressedProperties": {
+      "title": "Distressed Properties",
+      "transformation": {
+        "fields": ["parcelId", "address", "owner", "jurisdiction", "delinquentAmount", "yearsDelinquent", "taxYear", "lastPaymentDate", "lienType", "status", "sourceUrl"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "parcelId": { "label": "Parcel ID", "format": "text" },
+          "address": { "label": "Address", "format": "text" },
+          "owner": { "label": "Owner", "format": "text" },
+          "jurisdiction": { "label": "Jurisdiction", "format": "text" },
+          "delinquentAmount": { "label": "Delinquent (USD)", "format": "text" },
+          "yearsDelinquent": { "label": "Years", "format": "number" },
+          "taxYear": { "label": "Tax Year", "format": "text" },
+          "lastPaymentDate": { "label": "Last Payment", "format": "date" },
+          "lienType": { "label": "Lien Type", "format": "text" },
+          "status": { "label": "Status", "format": "text" },
+          "sourceUrl": { "label": "Original Notice URL", "format": "link" }
+        }
+      }
+    },
+    "owners": {
+      "title": "Owner Aggregates",
+      "transformation": {
+        "fields": ["owner", "propertiesCount", "totalDelinquent"]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "owner": { "label": "Owner", "format": "text" },
+          "propertiesCount": { "label": "Properties", "format": "number" },
+          "totalDelinquent": { "label": "Total Delinquent (USD)", "format": "text" }
+        }
+      }
+    }
+  }
+}

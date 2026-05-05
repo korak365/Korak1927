@@ -1,0 +1,21 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Output schema of the Property Tax Record Scraper",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Overview",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "distressedProperties": {
+      "type": "string",
+      "title": "Distressed Properties",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=distressedProperties"
+    },
+    "owners": {
+      "type": "string",
+      "title": "Owner Contacts / Aggregates",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=owners"
+    }
+  }
+}

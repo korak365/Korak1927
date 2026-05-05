@@ -1,0 +1,19 @@
+{
+  "name": "property-tax-record-scraper",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Scrapes public property tax/assessor records to find delinquent/distressed properties.",
+  "engines": { "node": ">=20.0.0" },
+  "dependencies": {
+    "apify": "^3.4.2",
+    "crawlee": "^3.13.8",
+    "node-fetch": "^3.4.0"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "format": "prettier --write .",
+    "lint": "eslint"
+  },
+  "author": "It's not you it's me",
+  "license": "ISC"
+}

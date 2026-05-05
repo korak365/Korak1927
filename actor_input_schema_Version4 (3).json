@@ -1,0 +1,65 @@
+{
+  "title": "Input schema of the Property Tax Record Scraper",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "description": "County assessor/tax search pages, lists, or CSV import URLs. Use one per county/portal.",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://www.example-county.gov/assessor/search" }
+      ]
+    },
+    "counties": {
+      "title": "Counties (tagging)",
+      "type": "array",
+      "description": "Labels for the counties or jurisdictions being scanned.",
+      "prefill": ["King County, WA"]
+    },
+    "maxRequestsPerCrawl": {
+      "title": "Max Requests per Crawl",
+      "type": "integer",
+      "default": 500
+    },
+    "usePlaywright": {
+      "title": "Use Playwright (for JS-heavy portals)",
+      "type": "boolean",
+      "default": false,
+      "description": "If true, the Actor should be switched to a PlaywrightCrawler for rendering dynamic pages. Default crawler here is Cheerio."
+    },
+    "minDelinquencyAmount": {
+      "title": "Min Delinquency Amount (USD)",
+      "type": "integer",
+      "description": "Only report properties with tax delinquencies >= this amount.",
+      "default": 1000
+    },
+    "minYearsDelinquent": {
+      "title": "Minimum Years Delinquent",
+      "type": "integer",
+      "default": 1
+    },
+    "includeRedeemed": {
+      "title": "Include Redeemed/Resolved Records",
+      "type": "boolean",
+      "default": false
+    },
+    "dateRange": {
+      "title": "Published/Recorded Date Range (start,end)",
+      "type": "array",
+      "description": "Optional date range to filter recorded delinquencies or tax sale notices (YYYY-MM-DD).",
+      "prefill": []
+    },
+    "maxResultsPerPortal": {
+      "title": "Max Results Per Portal",
+      "type": "integer",
+      "default": 1000
+    },
+    "notifyWebhook": {
+      "title": "Notify Webhook (optional)",
+      "type": "string",
+      "description": "If set, the Actor will POST a small summary JSON of new matches to this webhook URL."
+    }
+  }
+}
